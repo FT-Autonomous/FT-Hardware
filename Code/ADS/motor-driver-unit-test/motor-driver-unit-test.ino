@@ -1,8 +1,8 @@
 
-int rpwm = 5;
-int lpwm = 6;
-int ren = 10;
-int len = 11;
+int rpwm = 27;
+int lpwm = 26;
+int ren = 13;
+int len = 25;
 
 bool a, b, r, l;
 
