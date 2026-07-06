@@ -15,10 +15,7 @@ void setup() {
   pinMode(lpwm, OUTPUT);
   pinMode(ren, OUTPUT);
   pinMode(len, OUTPUT);
-  a = false;
-  b = false;
-  r = false;
-  l = false;
+  allLow();
 }
 
 //int pt = 10 * 1000;
@@ -88,4 +85,16 @@ void commandTest() {
     Serial.print(" l set to ");
     Serial.println(l);
   }
+
+  if (curr == 'w'){
+    allLow();
+  }
+}
+
+void allLow(){
+  a = false;
+  b = false;
+  r = false;
+  l = false;
+  Serial.println("All Low");
 }
