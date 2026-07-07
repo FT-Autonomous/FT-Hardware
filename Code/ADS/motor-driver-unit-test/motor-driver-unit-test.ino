@@ -23,7 +23,9 @@ bool a, b, r, l;
       Toggle L_En  | 'l'
       Set All High | 'h'
       Set All Low  | 'w'
-      Print all    | 'p'
+      flip poles   | 'f'
+      Enables hi   | 'e'
+      Print all    | !'X'
 //*/
 
 void setup() {
@@ -50,7 +52,7 @@ void loop() {
 
 void commandTest() {
   char curr = 'X';
-  
+
   if (Serial.available()) {
     curr = Serial.read();
   }
@@ -85,6 +87,14 @@ void commandTest() {
 
   if (curr == 'h') {
     allHigh();
+  }
+
+  if (curr == 'e') {
+    enableHigh();
+  }
+
+  if (curr == 'f') {
+    flipPolarity();
   }
 
   if (curr != 'X' && curr != '\n') {

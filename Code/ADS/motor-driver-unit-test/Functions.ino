@@ -1,3 +1,19 @@
+void enableHigh() {
+  r = true;
+  l = true;
+  Serial.println("Enables High");
+}
+
+void flipPolarity() {
+  if (a == b) {
+    a = true;
+    b = false;
+    return;
+  }
+
+  a = !a;
+  b = !b;
+}
 
 void allLow() {
   a = false;
