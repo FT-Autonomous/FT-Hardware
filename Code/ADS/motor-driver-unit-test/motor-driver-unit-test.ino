@@ -38,31 +38,7 @@ void setup() {
   allLow();
 }
 
-//int pt = 10 * 1000;
-
 void loop() {
-  /*
-    high(rpwm);
-    low(lpwm);
-    high(ren);
-    high(len);
-
-    Serial.println( " a high b low " );
-
-
-    delay(pt);
-    
-    Serial.println( " a low b high " );
-    low(rpwm);
-    high(lpwm);
-
-    delay(pt);
-
-    Serial.println( " a enable low " );
-    low(ren);
-
-    
-  //*/
 
   commandTest();
 
@@ -72,18 +48,12 @@ void loop() {
   digitalWrite(len, l);
 }
 
-void high(int pin) {
-  digitalWrite(pin, true);
-}
-void low(int pin) {
-  digitalWrite(pin, false);
-}
-
 void commandTest() {
-  bool red = false;
-  if(Serial.available())
-    red = true;
-  char curr = Serial.read();
+  char curr = 'X';
+  
+  if (Serial.available()) {
+    curr = Serial.read();
+  }
 
   if (curr == 'a') {
     a = !a;
@@ -117,41 +87,8 @@ void commandTest() {
     allHigh();
   }
 
-  if (curr == 'p' || red) {
+  if (curr != 'X' && curr != '\n') {
     printAll();
+    curr = 'X';
   }
-}
-
-void allLow() {
-  a = false;
-  b = false;
-  r = false;
-  l = false;
-  Serial.println("All Low");
-}
-
-void allHigh() {
-  a = true;
-  b = true;
-  r = true;
-  l = true;
-  Serial.println("All High");
-}
-
-void printAll() {
-  Serial.println("----------------------");
-
-  Serial.print(" a | ");
-  Serial.println(a);
-
-  Serial.print(" b | ");
-  Serial.println(b);
-
-  Serial.print(" r | ");
-  Serial.println(r);
-
-  Serial.print(" l | ");
-  Serial.println(l);
-
-  Serial.println("----------------------");
 }
