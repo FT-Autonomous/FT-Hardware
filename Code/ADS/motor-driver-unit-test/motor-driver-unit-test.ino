@@ -24,7 +24,7 @@ bool a, b, r, l;
       Set All High | 'h'
       Set All Low  | 'w'
       flip poles   | 'f'
-      Enables hi   | 'e'
+      Enables high | 'e'
       Print all    | !'X'
 //*/
 
