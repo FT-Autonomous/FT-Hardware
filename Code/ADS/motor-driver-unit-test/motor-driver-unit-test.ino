@@ -80,6 +80,9 @@ void low(int pin) {
 }
 
 void commandTest() {
+  bool red = false;
+  if(Serial.available())
+    red = true;
   char curr = Serial.read();
 
   if (curr == 'a') {
@@ -114,7 +117,7 @@ void commandTest() {
     allHigh();
   }
 
-  if (curr == 'p') {
+  if (curr == 'p' || red) {
     printAll();
   }
 }
