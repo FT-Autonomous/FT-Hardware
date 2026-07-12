@@ -39,7 +39,7 @@ void printAll() {
 
   Serial.print(" b | ");
   Serial.println(b);
-  r = true;
+
   Serial.print(" r | ");
   Serial.println(r);
 

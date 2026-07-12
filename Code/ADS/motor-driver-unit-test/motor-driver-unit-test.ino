@@ -1,7 +1,7 @@
-//actuator 3
-int rpwm = 13;
-int lpwm = 26;  //swapping lpwm and r_en pins (was orignally 26 and 13 respectively)
-int ren = 0;
+//basic tester
+int rpwm = 27;
+int lpwm = 13;  //swapping lpwm and r_en pins (was orignally 26 and 13 respectively)
+int ren = 26;
 int len = 25;
 
 bool a, b, r, l;

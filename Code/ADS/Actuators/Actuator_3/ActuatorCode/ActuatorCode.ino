@@ -1,9 +1,9 @@
 const int potentiometerPin = A3;
 int pinA = 27;  // RPWM
-int pinB = 25;  // LPWM, using the former R_EN wire
+int pinB = 13;  // LPWM
 
-int L_En = 26;  // L_EN
-// R_EN is hardwired HIGH, so no GPIO is assigned
+int L_En = 26;  //
+int R_En = 25;  //
 
 // Global current position estimate in millimeters
 float currentSliderMM = 0.0;
@@ -20,10 +20,11 @@ void setup() {
   pinMode(pinA, OUTPUT);
   pinMode(pinB, OUTPUT);
   pinMode(L_En, OUTPUT);
-  //pinMode(R_En, OUTPUT);
+  pinMode(R_En, OUTPUT);
 
   disarmAll();
   armEnable();  // toggle Enable pins High
+
 }
 
 void loop() {
@@ -36,18 +37,18 @@ void loop() {
     if (difference < 0) {
       extend();  //start extending
     } else {
-      retract();  //start retracting
-    }             // TODO Calibrate direction response
+      retract(); //start retracting
+    }// TODO Calibrate direction response
 
     while (abs(difference) >= margin) {
       difference = targetMM - getSliderMM();
-    }  //wait till we get to the desired margin
+    }//wait till we get to the desired margin
 
     stop();  // stop actuating at target
   }
 }
 
-int updateTarget() {  //
+int updateTarget() { //
   if (Serial.available() > 0) {
     int newTarget = Serial.parseInt();
 

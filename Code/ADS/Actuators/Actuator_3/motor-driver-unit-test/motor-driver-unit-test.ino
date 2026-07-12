@@ -1,7 +1,7 @@
 //actuator 3
 int rpwm = 13;
-int lpwm = 26;  
-int ren = 0; // DO NOTHING 
+int lpwm = 26;  //swapping lpwm and r_en pins (was orignally 26 and 13 respectively)
+int ren = 0;
 int len = 25;
 
 bool a, b, r, l;
@@ -35,7 +35,7 @@ void setup() {
 
   pinMode(rpwm, OUTPUT);
   pinMode(lpwm, OUTPUT);
-  //pinMode(ren, OUTPUT);
+  pinMode(ren, OUTPUT);
   pinMode(len, OUTPUT);
   allLow();
   printAll();
@@ -124,6 +124,6 @@ void testLoop() {
 void sendStatus() {
   digitalWrite(rpwm, a);
   digitalWrite(lpwm, b);
-  //digitalWrite(ren, r);
+  digitalWrite(ren, r);
   digitalWrite(len, l);
 }
