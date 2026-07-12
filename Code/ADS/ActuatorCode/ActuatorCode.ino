@@ -1,8 +1,8 @@
 int pinA = 27;  // D4 = RPWM
-int pinB = 26;  // D3 = LPWM
+int pinB = 13;  // D3 = LPWM
 
-int L_En = 25;  //D2
-int R_En = 13;  //D7
+int L_En = 26;  //D2
+int R_En = 25;  //D7
 // D2 Len D7 Ren
 
 bool on;
