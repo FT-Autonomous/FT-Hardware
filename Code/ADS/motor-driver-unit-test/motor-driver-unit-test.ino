@@ -1,7 +1,7 @@
 
 int rpwm = 27;
-int lpwm = 26;
-int ren = 13;
+int lpwm = 13;  //swapping lpwm and r_en pins (was orignally 26 and 13 respectively)
+int ren = 26;
 int len = 25;
 
 bool a, b, r, l;
@@ -31,23 +31,22 @@ bool a, b, r, l;
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(9600);
-  Serial.println("----------------------");
+  //Serial.println("----------------------");
 
   pinMode(rpwm, OUTPUT);
   pinMode(lpwm, OUTPUT);
   pinMode(ren, OUTPUT);
   pinMode(len, OUTPUT);
   allLow();
+  printAll();
 }
 
 void loop() {
 
   commandTest();
+  //testLoop();
 
-  digitalWrite(rpwm, a);
-  digitalWrite(lpwm, b);
-  digitalWrite(ren, r);
-  digitalWrite(len, l);
+  sendStatus();
 }
 
 void commandTest() {
@@ -81,6 +80,10 @@ void commandTest() {
     Serial.println(l);
   }
 
+  if (curr == 'n') {
+    comboTest2();
+  }
+
   if (curr == 'w') {
     allLow();
   }
@@ -101,4 +104,26 @@ void commandTest() {
     printAll();
     curr = 'X';
   }
+}
+
+void testLoop() {
+  enableHigh();
+  flipPolarity();
+  sendStatus();
+
+  Serial.println("Should extend or retract now");
+  delay(300);
+
+  flipPolarity();
+  sendStatus();
+  Serial.println("Should reverse direction now");
+
+  delay(300);
+}
+
+void sendStatus() {
+  digitalWrite(rpwm, a);
+  digitalWrite(lpwm, b);
+  digitalWrite(ren, r);
+  digitalWrite(len, l);
 }
